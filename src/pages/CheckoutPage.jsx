@@ -3,7 +3,7 @@ import { ArrowLeft, Minus, Plus, Trash2, ShoppingBag, ArrowRight } from 'lucide-
 import { useCart } from '../context/CartContext';
 
 const formatPrice = (n) => `\u20A6${Number(n || 0).toLocaleString()}`;
-const VENDOR_ID = '';
+const VENDOR_ID = 'dacd1356-9196-4f72-9aea-14bd619d2783';
 
 export default function CheckoutPage() {
   const navigate = useNavigate();
