@@ -84,9 +84,9 @@ export default function HomePage() {
   return (
     <div style={{ background: '#fdf6e3' }}>
 
-      {/* 1. HERO CAROUSEL */}
-      <section className="relative w-full pt-[72px]">
-        <div className="relative w-full" style={{ height: 'min(75vh, 680px)', minHeight: 420 }}>
+      {/* 1. HERO CAROUSEL — full screen, navbar overlays */}
+      <section className="relative w-full">
+        <div className="relative w-full" style={{ height: '100vh', minHeight: 500 }}>
           {HERO_SLIDES.map((slide, i) => (
             <div key={i} className="absolute inset-0 transition-opacity duration-700"
               style={{ opacity: hero.index === i ? 1 : 0, zIndex: hero.index === i ? 1 : 0 }}>
@@ -108,8 +108,10 @@ export default function HomePage() {
           ))}
           <CarouselArrow direction="left" onClick={hero.prev} variant="dark" />
           <CarouselArrow direction="right" onClick={hero.next} variant="dark" />
+          <div className="absolute bottom-4 left-0 right-0 z-10">
+            <Dots count={HERO_SLIDES.length} active={hero.index} onSelect={hero.setIndex} dark />
+          </div>
         </div>
-        <Dots count={HERO_SLIDES.length} active={hero.index} onSelect={hero.setIndex} dark />
       </section>
 
       {/* 2. EASIEST WAY TO ORDER (centered like original) */}

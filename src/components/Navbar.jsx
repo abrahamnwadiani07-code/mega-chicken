@@ -11,6 +11,7 @@ export default function Navbar() {
   const { itemCount, toggleCart } = useCart();
   const location = useLocation();
   const dropdownRef = useRef(null);
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -28,13 +29,18 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
+  // On homepage: transparent until scrolled. On other pages: always white.
+  const transparent = isHome && !scrolled && !mobileOpen;
+  const linkColor = transparent ? 'text-white' : 'text-gray-700';
+  const iconColor = transparent ? 'text-white' : 'text-gray-600';
+
   return (
     <>
       <nav
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
         style={{
-          background: scrolled ? 'rgba(255,255,255,0.98)' : 'rgba(255,255,255,0.95)',
-          backdropFilter: 'blur(8px)',
+          background: transparent ? 'transparent' : 'rgba(255,255,255,0.98)',
+          backdropFilter: transparent ? 'none' : 'blur(8px)',
           boxShadow: scrolled ? '0 2px 12px rgba(0,0,0,0.08)' : 'none',
         }}
       >
@@ -51,17 +57,14 @@ export default function Navbar() {
 
             {/* Desktop Nav */}
             <div className="hidden md:flex items-center gap-6">
-              <Link to="/menu" className="text-sm font-semibold text-gray-700 hover:text-[#cf2e2e] transition-colors">
+              <Link to="/menu" className={`text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
                 Our Menu
               </Link>
-              <Link to="/about" className="text-sm font-semibold text-gray-700 hover:text-[#cf2e2e] transition-colors">
+              <Link to="/about" className={`text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
                 About us
               </Link>
-              <Link to="/locations" className="text-sm font-semibold text-gray-700 hover:text-[#cf2e2e] transition-colors">
-                Locations
-              </Link>
-              <Link to="/contact" className="text-sm font-semibold text-gray-700 hover:text-[#cf2e2e] transition-colors">
-                Contact
+              <Link to="/contact" className={`text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
+                Careers
               </Link>
             </div>
 
@@ -71,7 +74,7 @@ export default function Navbar() {
               <div className="relative" ref={dropdownRef}>
                 <button
                   onClick={() => setOrderOpen(!orderOpen)}
-                  className="hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#fdf6e3] hover:bg-[#FFC107]/20 border border-[#e5d9b8] text-gray-800 text-sm font-bold rounded-lg transition-all"
+                  className="hidden md:inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#fdf6e3] hover:bg-[#FFC107]/30 border border-[#e5d9b8] text-gray-800 text-sm font-bold rounded-lg transition-all"
                 >
                   ORDER NOW <ChevronDown size={14} className={`transition-transform ${orderOpen ? 'rotate-180' : ''}`} />
                 </button>
@@ -105,7 +108,7 @@ export default function Navbar() {
               {/* Cart */}
               <button
                 onClick={toggleCart}
-                className="relative p-2 text-gray-600 hover:text-[#cf2e2e] transition-colors"
+                className={`relative p-2 ${iconColor} hover:text-[#FFC107] transition-colors`}
               >
                 <ShoppingBag size={22} />
                 {itemCount > 0 && (
@@ -118,7 +121,7 @@ export default function Navbar() {
               {/* Mobile menu toggle */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="md:hidden p-2 text-gray-600 hover:text-[#cf2e2e]"
+                className={`md:hidden p-2 ${iconColor} hover:text-[#FFC107]`}
               >
                 {mobileOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -133,8 +136,7 @@ export default function Navbar() {
               {[
                 { label: 'Our Menu', path: '/menu' },
                 { label: 'About us', path: '/about' },
-                { label: 'Locations', path: '/locations' },
-                { label: 'Contact', path: '/contact' },
+                { label: 'Careers', path: '/contact' },
               ].map((link) => (
                 <Link
                   key={link.path}
