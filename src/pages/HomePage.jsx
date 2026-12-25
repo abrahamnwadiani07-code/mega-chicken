@@ -108,9 +108,7 @@ export default function HomePage() {
           ))}
           <CarouselArrow direction="left" onClick={hero.prev} variant="dark" />
           <CarouselArrow direction="right" onClick={hero.next} variant="dark" />
-          <div className="absolute bottom-4 left-0 right-0 z-10">
-            <Dots count={HERO_SLIDES.length} active={hero.index} onSelect={hero.setIndex} dark />
-          </div>
+          {/* no dots — matches original */}
         </div>
       </section>
 
