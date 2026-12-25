@@ -7,12 +7,12 @@ const MC_LOGO = 'https://www.megachicken.com.ng/wp-content/uploads/2023/03/mega-
 const MC_BANNER = 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken7.jpg';
 
 const HERO_SLIDES = [
-  { title: 'African', subtitle: 'Bringing home the richness', cta: 'Taste it', link: '/menu?category=african', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.56.jpeg' },
-  { title: 'Breakfast', subtitle: 'Morning Goodness for a Fresh Start', cta: 'Order now', link: '/menu?category=breakfast', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.49-2.jpeg' },
-  { title: 'Fast Food', subtitle: 'Quick Bites, Big Flavors', cta: 'Order now', link: '/menu?category=fast-food', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.49-1.jpeg' },
-  { title: 'Chinese', subtitle: 'Take your taste buds on a trip around the world', cta: 'View menu', link: '/menu?category=chinese', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.53.jpeg' },
-  { title: 'Bakery', subtitle: 'Delight in every bite', cta: 'Get a treat', link: '/menu?category=bakery', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.38.04.jpeg' },
-  { title: 'Pizzeria', subtitle: 'Just how you want it', cta: 'Order now', link: '/menu?category=pizzeria', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.38.01-2.jpeg' },
+  { title: 'African', subtitle: 'Bringing home the richness.', cta: 'Taste it', link: '/menu?category=african', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.56.jpeg' },
+  { title: 'Breakfast', subtitle: 'Morning Goodness for a Fresh Start', cta: 'Enjoy breakfast with us!', link: '/menu?category=breakfast', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.49-2.jpeg' },
+  { title: 'Fast Food', subtitle: 'Quick Bites, Big Flavors.', cta: 'Grab yours', link: '/menu?category=fast-food', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.49-1.jpeg' },
+  { title: 'Chinese', subtitle: 'Take your taste buds on a trip around the world.', cta: 'Try it', link: '/menu?category=chinese', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.53.jpeg' },
+  { title: 'Bakery', subtitle: 'Delight in every bite.', cta: 'Get a treat', link: '/menu?category=bakery', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.38.04.jpeg' },
+  { title: 'Pizzeria', subtitle: 'Just how you want it.', cta: 'Grab a slice', link: '/menu?category=pizzeria', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.38.01-2.jpeg' },
 ];
 
 const CATEGORY_CARDS = [
@@ -45,105 +45,102 @@ function useCarousel(length, interval = 5000) {
   return { index, setIndex, next, prev };
 }
 
-function CarouselArrow({ direction, onClick, variant = 'light' }) {
+function SliderArrow({ direction, onClick }) {
   const isLeft = direction === 'left';
-  const Icon = isLeft ? ChevronLeft : ChevronRight;
-  const base = variant === 'dark'
-    ? 'bg-black/25 hover:bg-black/50 text-white'
-    : 'bg-white/90 hover:bg-white text-gray-700 shadow-md';
   return (
     <button onClick={onClick}
-      className={`absolute ${isLeft ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${base}`}>
-      <Icon size={22} />
+      className={`absolute ${isLeft ? 'left-4 md:left-6' : 'right-4 md:right-6'} top-1/2 -translate-y-1/2 z-10 text-white/70 hover:text-white transition-colors`}>
+      {isLeft ? <ChevronLeft size={40} strokeWidth={1.5} /> : <ChevronRight size={40} strokeWidth={1.5} />}
     </button>
   );
 }
 
-function Dots({ count, active, onSelect, dark }) {
+function CardArrow({ direction, onClick }) {
+  const isLeft = direction === 'left';
   return (
-    <div className="flex justify-center gap-2 mt-5">
-      {Array.from({ length: count }).map((_, i) => (
-        <button key={i} onClick={() => onSelect(i)}
-          className={`w-2.5 h-2.5 rounded-full transition-all ${active === i
-            ? (dark ? 'bg-white scale-110' : 'bg-gray-900 scale-110')
-            : (dark ? 'bg-white/40' : 'bg-gray-900/25')
-          }`} />
-      ))}
-    </div>
+    <button onClick={onClick}
+      className={`absolute ${isLeft ? '-left-5' : '-right-5'} top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white shadow-lg flex items-center justify-center text-gray-600 hover:text-gray-900 transition-colors`}>
+      {isLeft ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
+    </button>
   );
 }
 
 export default function HomePage() {
   const hero = useCarousel(HERO_SLIDES.length, 5000);
-  const catCarousel = useCarousel(CATEGORY_CARDS.length, 4000);
+  const catCarousel = useCarousel(CATEGORY_CARDS.length, 5000);
   const arcadeCarousel = useCarousel(ARCADE_IMAGES.length, 3000);
 
   const visibleCats = [];
   for (let i = 0; i < 3; i++) visibleCats.push(CATEGORY_CARDS[(catCarousel.index + i) % CATEGORY_CARDS.length]);
 
   return (
-    <div style={{ background: '#fdf6e3' }}>
+    <div>
 
-      {/* 1. HERO CAROUSEL — full screen, navbar overlays */}
-      <section className="relative w-full">
-        <div className="relative w-full" style={{ height: '100vh', minHeight: 500 }}>
-          {HERO_SLIDES.map((slide, i) => (
-            <div key={i} className="absolute inset-0 transition-opacity duration-700"
-              style={{ opacity: hero.index === i ? 1 : 0, zIndex: hero.index === i ? 1 : 0 }}>
-              <img src={slide.image} alt={slide.title} className="w-full h-full object-cover" />
-              <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.05) 65%)' }} />
-              <div className="absolute bottom-14 md:bottom-20 left-6 md:left-14 z-10 max-w-lg">
-                <h2 className="text-[56px] md:text-[80px] font-black text-white leading-[0.95]"
-                  style={{ fontFamily: 'Playfair Display, serif' }}>
+      {/* ══ 1. HERO CAROUSEL — full viewport ══ */}
+      <section className="relative w-full" style={{ height: '100vh', minHeight: 500 }}>
+        {HERO_SLIDES.map((slide, i) => (
+          <div key={i} className="absolute inset-0 transition-opacity duration-500"
+            style={{ opacity: hero.index === i ? 1 : 0, zIndex: hero.index === i ? 1 : 0 }}>
+            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${slide.image})` }} />
+            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute inset-0 flex items-center justify-center z-10"
+              style={{ padding: '50px' }}>
+              <div className="text-center w-full max-w-3xl">
+                <h2 className="text-[40px] md:text-[60px] lg:text-[80px] font-bold text-white leading-none mb-6"
+                  style={{ fontFamily: "'Playfair Display', serif" }}>
                   {slide.title}
                 </h2>
-                <p className="text-white/80 text-base md:text-lg italic mt-2 mb-5">{slide.subtitle}</p>
+                <p className="text-white/90 text-[15px] md:text-[17px] leading-relaxed mb-8">
+                  {slide.subtitle}
+                </p>
                 <Link to={slide.link}
-                  className="inline-block px-6 py-2.5 text-sm font-bold rounded"
-                  style={{ background: '#FFC107', color: '#1a1a1a' }}>
+                  className="inline-block px-8 py-3 text-white text-sm font-medium tracking-wide border-2 border-white hover:bg-white hover:text-gray-900 transition-all">
                   {slide.cta}
                 </Link>
               </div>
             </div>
-          ))}
-          <CarouselArrow direction="left" onClick={hero.prev} variant="dark" />
-          <CarouselArrow direction="right" onClick={hero.next} variant="dark" />
-          {/* no dots — matches original */}
-        </div>
+          </div>
+        ))}
+        <SliderArrow direction="left" onClick={hero.prev} />
+        <SliderArrow direction="right" onClick={hero.next} />
       </section>
 
-      {/* 2. EASIEST WAY TO ORDER (centered like original) */}
-      <section style={{ background: '#FFC107' }} className="py-10 md:py-14 px-5 md:px-10">
+      {/* ══ 2. EASIEST WAY TO ORDER ══ */}
+      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#f5f5f5' }}>
         <div className="max-w-[1140px] mx-auto text-center">
-          <h2 className="text-[28px] md:text-[36px] font-black text-[#1a1a1a] leading-snug"
-            style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h2 className="text-[28px] md:text-[36px] font-bold text-gray-900 mb-6"
+            style={{ fontFamily: "'Playfair Display', serif" }}>
             Easiest way to place your order
           </h2>
           <a href={LOCATIONS[0].whatsapp} target="_blank" rel="noopener noreferrer"
-            className="inline-block mt-5 mb-8 px-8 py-3 text-sm font-bold text-white rounded"
+            className="inline-block px-8 py-3 text-sm font-bold text-white rounded transition-colors mb-10"
             style={{ background: '#cf2e2e' }}>
-            CHAT WITH US
+            Chat With Us
           </a>
-          <div className="rounded-2xl overflow-hidden shadow-xl">
-            <img src={MC_BANNER} alt="Order Now - Mega Chicken" className="w-full h-auto block" />
-          </div>
         </div>
       </section>
 
-      {/* 3. FOOD OF THE ROYALS */}
-      <section style={{ background: '#fdf6e3' }} className="py-14 md:py-20 px-5 md:px-10">
+      {/* ══ 3. BANNER IMAGE ══ */}
+      <section className="px-5 md:px-10 pb-10" style={{ background: '#f5f5f5' }}>
+        <div className="max-w-[1140px] mx-auto">
+          <img src={MC_BANNER} alt="Mega Chicken" className="w-full h-auto rounded-lg" />
+        </div>
+      </section>
+
+      {/* ══ 4. FOOD OF THE ROYALS ══ */}
+      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#fff' }}>
         <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row items-start gap-8 md:gap-14">
           <div className="md:flex-1">
-            <h2 className="text-[36px] md:text-[44px] font-black leading-tight mb-5"
-              style={{ fontFamily: 'Playfair Display, serif', color: '#cf2e2e' }}>
+            <h2 className="text-[32px] md:text-[42px] font-bold leading-tight mb-5"
+              style={{ fontFamily: "'Playfair Display', serif", color: '#cf2e2e' }}>
               Food Of The Royals
             </h2>
             <div className="space-y-4 text-gray-600 leading-relaxed text-[15px]">
               <p>At Mega Chicken, we celebrate global flavors brought to life by culinary masters. From international delights to local favorites, we have something to tantalize every taste bud.</p>
               <p>Each bite is a journey for your senses, a testament to the fresh, high-quality ingredients we use.</p>
-              <p>Mega Chicken is more than fine dining—it's a family haven! Our "Fantasy Land" arcade bursts with games, keeping kids entertained for hours. it's the perfect place to create lasting memories.</p>
+              <p>Mega Chicken is more than fine dining — it's a family haven! Our "Fantasy Land" arcade bursts with games, keeping kids entertained for hours. It's the perfect place to create lasting memories.</p>
               <p className="font-semibold text-gray-800 uppercase tracking-wide text-sm pt-1">
-                CRAVING A ROYAL FEAST? &nbsp;Be served as a royal at mega chicken.
+                CRAVING A ROYAL FEAST? Be served as a royal at mega chicken.
               </p>
             </div>
           </div>
@@ -153,43 +150,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. CATEGORY CAROUSEL */}
-      <section style={{ background: '#fdf6e3' }} className="pb-14 px-5 md:px-10">
-        <div className="max-w-[1100px] mx-auto relative px-6 md:px-8">
-          <div className="grid grid-cols-3 gap-4 md:gap-5">
+      {/* ══ 5. CATEGORY CAROUSEL — 3 visible, no gaps ══ */}
+      <section className="py-10 px-5 md:px-10" style={{ background: '#fff' }}>
+        <div className="max-w-[1100px] mx-auto relative px-8">
+          <div className="grid grid-cols-3 gap-0">
             {visibleCats.map((cat, i) => (
-              <Link key={cat.name + i} to={cat.link} className="group block overflow-hidden rounded-xl">
-                <div className="py-2.5 text-center" style={{ background: '#FFC107' }}>
-                  <span className="font-bold text-gray-900 text-sm md:text-base">{cat.name}</span>
-                </div>
-                <div className="aspect-[4/5] overflow-hidden">
+              <Link key={cat.name + i} to={cat.link} className="group block overflow-hidden relative">
+                <div className="aspect-[3/4]">
                   <img src={cat.image} alt={cat.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 py-3 text-center bg-black/50">
+                  <span className="font-bold text-white text-sm md:text-base tracking-wide">{cat.name}</span>
                 </div>
               </Link>
             ))}
           </div>
-          <CarouselArrow direction="left" onClick={catCarousel.prev} />
-          <CarouselArrow direction="right" onClick={catCarousel.next} />
+          <CardArrow direction="left" onClick={catCarousel.prev} />
+          <CardArrow direction="right" onClick={catCarousel.next} />
         </div>
       </section>
 
-      {/* 5. 7TH CONTINENT RESTAURANT */}
-      <section style={{ background: '#cf2e2e' }} className="py-12 md:py-16 px-5 md:px-10">
+      {/* ══ 6. 7TH CONTINENT RESTAURANT ══ */}
+      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#f5f5f5' }}>
         <div className="max-w-[1100px] mx-auto text-center">
-          <h2 className="text-[32px] md:text-[44px] font-black mb-2"
-            style={{ fontFamily: 'Playfair Display, serif', color: '#FFC107' }}>
+          <h2 className="text-[32px] md:text-[42px] font-bold mb-2"
+            style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
             7th Continent Restaurant
           </h2>
-          <p className="text-white/70 text-[11px] md:text-xs uppercase tracking-[0.25em] mb-0.5">
+          <p className="text-gray-500 text-xs md:text-sm uppercase tracking-widest mb-1">
             Continental & Chinese, A La Carte Meals
           </p>
-          <p className="text-white/50 text-[11px] uppercase tracking-[0.2em] mb-8">
-            Opens between 11am and 10pm daily
+          <p className="text-gray-400 text-xs uppercase tracking-widest mb-8">
+            opens between 11am and 10pm daily
           </p>
-          <div className="aspect-video w-full rounded-lg overflow-hidden shadow-2xl bg-black">
+          <div className="aspect-video w-full rounded-lg overflow-hidden shadow-lg bg-black">
             <iframe className="w-full h-full"
-              src="https://www.youtube.com/embed/?listType=user_uploads&list=UCqqfqyFmi1dRdDmdNheGIxA"
+              src="https://www.youtube.com/embed/gjFoPTl5Fng"
               title="7th Continent Restaurant"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen />
@@ -197,51 +194,50 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. CHAT TO ORDER BUTTONS */}
-      <section style={{ background: '#cf2e2e' }} className="pb-12 md:pb-16 px-5 md:px-10">
-        <div className="flex flex-wrap justify-center gap-3">
+      {/* ══ 7. CHAT TO ORDER BUTTONS ══ */}
+      <section className="py-8 px-5 md:px-10" style={{ background: '#f5f5f5' }}>
+        <div className="flex flex-wrap justify-center gap-4">
           {[
             { loc: LOCATIONS[2], label: 'Ikeja' },
             { loc: LOCATIONS[0], label: 'Ikota' },
           ].map(({ loc, label }) => (
             <a key={label} href={loc.whatsapp} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 font-bold rounded text-sm"
-              style={{ background: '#FFC107', color: '#1a1a1a' }}>
-              <MessageCircle size={14} /> Chat to Order - {label}
+              className="inline-flex items-center gap-2 px-6 py-3 font-bold rounded text-sm text-white transition-colors hover:opacity-90"
+              style={{ background: '#cf2e2e' }}>
+              <MessageCircle size={16} /> Chat to Order - {label}
             </a>
           ))}
         </div>
       </section>
 
-      {/* 7. LOCATIONS — all 4 in a row like original */}
-      <section style={{ background: '#FFC107' }} className="py-12 md:py-16 px-5 md:px-10">
+      {/* ══ 8. LOCATIONS ══ */}
+      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#fff' }}>
         <div className="max-w-[1140px] mx-auto">
-          <div className="text-center mb-8">
-            <h2 className="text-[28px] md:text-[36px] font-black leading-tight"
-              style={{ fontFamily: 'Playfair Display, serif', color: '#cf2e2e' }}>
+          <div className="text-center mb-10">
+            <h2 className="text-[28px] md:text-[36px] font-bold leading-tight"
+              style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
               We have outlets nearby,
             </h2>
-            <p className="text-gray-800/50 text-[11px] uppercase tracking-[0.25em] mt-2 font-semibold">
+            <p className="text-gray-400 text-xs uppercase tracking-widest mt-2 font-medium">
               Find one closest to you
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {LOCATIONS.map((loc) => (
               <div key={loc.id} className="text-center">
                 <h3 className="font-bold text-gray-900 text-sm md:text-base mb-3">{loc.name}</h3>
-                <div className="rounded-lg overflow-hidden aspect-[16/10] mb-4 border-[3px] border-white/60">
+                <div className="rounded-lg overflow-hidden aspect-[4/3] mb-4">
                   <img src={loc.image} alt={loc.name} className="w-full h-full object-cover" />
                 </div>
-                <div className="flex flex-col sm:flex-row gap-2 justify-center">
+                <div className="flex flex-col gap-2">
                   <a href={loc.whatsapp} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2 px-3 font-bold rounded text-xs text-white"
+                    className="flex items-center justify-center gap-1.5 py-2 px-3 font-semibold rounded text-xs text-white transition-colors hover:opacity-90"
                     style={{ background: '#cf2e2e' }}>
                     <MessageCircle size={12} /> Chat to Order
                   </a>
                   <a href={loc.maps} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2 px-3 font-bold rounded text-xs text-white"
-                    style={{ background: '#cf2e2e' }}>
+                    className="flex items-center justify-center gap-1.5 py-2 px-3 font-semibold rounded text-xs text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors">
                     <MapPin size={12} /> Locate on Map
                   </a>
                 </div>
@@ -251,26 +247,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. ARCADE CENTER FOR KIDDIES */}
-      <section style={{ background: '#fdf6e3' }} className="py-12 md:py-16">
-        <div className="text-center px-5 md:px-10 mb-6">
-          <h2 className="text-[28px] md:text-[36px] font-black mb-1"
-            style={{ fontFamily: 'Playfair Display, serif', color: '#cf2e2e' }}>
+      {/* ══ 9. ARCADE CENTER ══ */}
+      <section className="py-14 md:py-20" style={{ background: '#f5f5f5' }}>
+        <div className="text-center px-5 md:px-10 mb-8">
+          <h2 className="text-[28px] md:text-[36px] font-bold mb-2"
+            style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
             Arcade Center for Kiddies
           </h2>
-          <p className="text-gray-600 text-[11px] uppercase tracking-[0.25em] font-semibold">
+          <p className="text-gray-500 text-xs uppercase tracking-widest font-medium">
             Location - Ikeja
           </p>
-          <p className="text-gray-500 text-[11px] uppercase tracking-wider mt-1">
-            Opens between 11 AM and 10 PM daily every Friday to Sunday
+          <p className="text-gray-400 text-xs uppercase tracking-widest mt-1">
+            opens between 11 AM and 10 PM daily every Friday to Sunday
           </p>
-          <p className="text-gray-500 text-[11px] uppercase tracking-wider">
+          <p className="text-gray-400 text-xs uppercase tracking-widest">
             Also open during all holidays
           </p>
         </div>
 
         <div className="relative max-w-[1100px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-4 gap-0 overflow-hidden">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 overflow-hidden rounded-lg">
             {[0, 1, 2, 3].map((offset) => {
               const idx = (arcadeCarousel.index + offset) % ARCADE_IMAGES.length;
               return (
@@ -280,10 +276,9 @@ export default function HomePage() {
               );
             })}
           </div>
-          <CarouselArrow direction="left" onClick={arcadeCarousel.prev} variant="dark" />
-          <CarouselArrow direction="right" onClick={arcadeCarousel.next} variant="dark" />
+          <SliderArrow direction="left" onClick={arcadeCarousel.prev} />
+          <SliderArrow direction="right" onClick={arcadeCarousel.next} />
         </div>
-        <Dots count={ARCADE_IMAGES.length} active={arcadeCarousel.index} onSelect={arcadeCarousel.setIndex} />
       </section>
     </div>
   );
