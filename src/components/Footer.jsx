@@ -4,7 +4,7 @@ import { BRAND } from '../data/brand';
 
 export default function Footer() {
   return (
-    <footer style={{ background: '#1a1a1a' }}>
+    <footer style={{ background: '#32373c' }}>
       <div className="max-w-[1100px] mx-auto px-5 md:px-10 py-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {/* Logo */}

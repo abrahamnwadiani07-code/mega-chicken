@@ -103,7 +103,7 @@ export default function HomePage() {
       </section>
 
       {/* ══ 2. EASIEST WAY TO ORDER ══ */}
-      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#f5f5f5' }}>
+      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#fff' }}>
         <div className="max-w-[1140px] mx-auto text-center">
           <h2 className="text-[28px] md:text-[36px] font-bold text-gray-900 mb-6"
             style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -118,7 +118,7 @@ export default function HomePage() {
       </section>
 
       {/* ══ 3. BANNER IMAGE ══ */}
-      <section className="px-5 md:px-10 pb-10" style={{ background: '#f5f5f5' }}>
+      <section className="px-5 md:px-10 pb-10" style={{ background: '#fff' }}>
         <div className="max-w-[1140px] mx-auto">
           <img src={MC_BANNER} alt="Mega Chicken" className="w-full h-auto rounded-lg" />
         </div>
@@ -127,6 +127,9 @@ export default function HomePage() {
       {/* ══ 4. FOOD OF THE ROYALS ══ */}
       <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#fff' }}>
         <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row items-start gap-8 md:gap-14">
+          <div className="md:w-[220px] shrink-0 flex justify-center md:justify-start md:pt-4">
+            <img src={MC_LOGO} alt="Mega Chicken Logo" className="w-44 md:w-[200px] h-auto" />
+          </div>
           <div className="md:flex-1">
             <h2 className="text-[32px] md:text-[42px] font-bold leading-tight mb-5"
               style={{ fontFamily: "'Playfair Display', serif", color: '#cf2e2e' }}>
@@ -140,9 +143,6 @@ export default function HomePage() {
                 CRAVING A ROYAL FEAST? Be served as a royal at mega chicken.
               </p>
             </div>
-          </div>
-          <div className="md:w-[220px] shrink-0 flex justify-center md:justify-end md:pt-4">
-            <img src={MC_LOGO} alt="Mega Chicken Logo" className="w-44 md:w-[200px] h-auto" />
           </div>
         </div>
       </section>
@@ -223,19 +223,16 @@ export default function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {LOCATIONS.map((loc) => (
               <div key={loc.id} className="text-center">
-                <h3 className="font-bold text-gray-900 text-sm md:text-base mb-3">{loc.name}</h3>
-                <div className="rounded-lg overflow-hidden aspect-[4/3] mb-4">
-                  <img src={loc.image} alt={loc.name} className="w-full h-full object-cover" />
-                </div>
+                <h3 className="font-bold text-gray-900 text-sm md:text-base mb-4">{loc.name}</h3>
                 <div className="flex flex-col gap-2">
                   <a href={loc.whatsapp} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2 px-3 font-semibold rounded text-xs text-white transition-colors hover:opacity-90"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 font-semibold rounded text-xs text-white transition-colors hover:opacity-90"
                     style={{ background: '#cf2e2e' }}>
-                    <MessageCircle size={12} /> Chat to Order
+                    <MessageCircle size={13} /> Chat to Order
                   </a>
                   <a href={loc.maps} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2 px-3 font-semibold rounded text-xs text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors">
-                    <MapPin size={12} /> Locate on Map
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 font-semibold rounded text-xs text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors">
+                    <MapPin size={13} /> Locate on Map
                   </a>
                 </div>
               </div>
