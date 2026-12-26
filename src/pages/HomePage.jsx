@@ -116,18 +116,17 @@ export default function HomePage() {
       </section>
 
       {/* === FOOD OF THE ROYALS === */}
-      <section className="py-16 px-4" style={{ background: '#fff' }}>
-        <div className="max-w-4xl mx-auto text-center">
-          <img src={MC_LOGO} alt="Mega Chicken" className="mx-auto mb-6" style={{ height: 120 }} />
-          <h2 className="mb-6"
-            style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(28px,3vw,42px)', fontWeight: 700, color: '#cf2e2e' }}>
+      <section className="py-16 px-6 md:px-12" style={{ background: '#fff' }}>
+        <div style={{ maxWidth: 800, margin: '0 auto', textAlign: 'center' }}>
+          <img src={MC_LOGO} alt="Mega Chicken" style={{ height: 100, margin: '0 auto 24px' }} />
+          <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(28px,3vw,42px)', fontWeight: 700, color: '#cf2e2e', marginBottom: 24 }}>
             Food Of The Royals
           </h2>
-          <div className="text-gray-600 leading-relaxed space-y-4 text-[15px] max-w-2xl mx-auto text-left">
-            <p>At Mega Chicken, we celebrate global flavors brought to life by culinary masters. From international delights to local favorites, we have something to tantalize every taste bud.</p>
-            <p>Each bite is a journey for your senses, a testament to the fresh, high-quality ingredients we use.</p>
-            <p>Mega Chicken is more than fine dining — it's a family haven! Our "Fantasy Land" arcade bursts with games, keeping kids entertained for hours. It's the perfect place to create lasting memories.</p>
-            <p className="font-semibold text-gray-800 uppercase tracking-wide text-sm pt-2">
+          <div style={{ textAlign: 'left', fontSize: 15, lineHeight: 1.8, color: '#555' }}>
+            <p style={{ marginBottom: 16 }}>At Mega Chicken, we celebrate global flavors brought to life by culinary masters. From international delights to local favorites, we have something to tantalize every taste bud.</p>
+            <p style={{ marginBottom: 16 }}>Each bite is a journey for your senses, a testament to the fresh, high-quality ingredients we use.</p>
+            <p style={{ marginBottom: 16 }}>Mega Chicken is more than fine dining — it's a family haven! Our "Fantasy Land" arcade bursts with games, keeping kids entertained for hours. It's the perfect place to create lasting memories.</p>
+            <p style={{ fontWeight: 600, color: '#333', textTransform: 'uppercase', letterSpacing: '0.05em', fontSize: 13, marginTop: 24 }}>
               CRAVING A ROYAL FEAST? Be served as a royal at mega chicken.
             </p>
           </div>
