@@ -3,17 +3,16 @@ import { Link } from 'react-router-dom';
 export default function AboutPage() {
   return (
     <div className="min-h-screen pt-16 md:pt-[72px]" style={{ background: '#fff' }}>
-      {/* Title */}
-      <div style={{ background: '#cf2e2e' }} className="py-10 md:py-14 px-5 md:px-10 text-center">
-        <h1 className="text-[40px] md:text-[52px] font-black text-[#FFC107]"
-          style={{ fontFamily: 'Playfair Display, serif' }}>
+      {/* Header — simple, white, centered like original */}
+      <div className="py-10 md:py-14 px-5 md:px-10 text-center">
+        <h1 className="text-[36px] md:text-[48px] font-bold text-gray-900"
+          style={{ fontFamily: "'Playfair Display', serif" }}>
           About us
         </h1>
       </div>
 
       {/* Main Content */}
-      <div className="max-w-[850px] mx-auto px-5 md:px-10 py-10 md:py-14">
-        {/* Intro */}
+      <div className="max-w-[850px] mx-auto px-5 md:px-10 pb-14">
         <div className="space-y-5 text-gray-700 leading-relaxed text-[15px] md:text-base">
           <p>
             Mega Chicken Restaurants Limited is a customer focused food services company established in 2008, we have since attained a front-line position in the highly competitive restaurant's service industry.
@@ -28,8 +27,8 @@ export default function AboutPage() {
 
         {/* Mission */}
         <div className="mt-10 md:mt-14">
-          <h2 className="text-[28px] md:text-[34px] font-black mb-4"
-            style={{ fontFamily: 'Playfair Display, serif', color: '#cf2e2e' }}>
+          <h2 className="text-[28px] md:text-[34px] font-bold mb-4"
+            style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
             Our Mission
           </h2>
           <p className="text-gray-700 leading-relaxed text-[15px] md:text-base">
@@ -39,8 +38,8 @@ export default function AboutPage() {
 
         {/* Why Choose Us */}
         <div className="mt-10 md:mt-14">
-          <h2 className="text-[28px] md:text-[34px] font-black mb-4"
-            style={{ fontFamily: 'Playfair Display, serif', color: '#cf2e2e' }}>
+          <h2 className="text-[28px] md:text-[34px] font-bold mb-4"
+            style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
             Why Choose Us
           </h2>
           <p className="text-gray-700 leading-relaxed text-[15px] md:text-base">
@@ -50,14 +49,14 @@ export default function AboutPage() {
 
         {/* Core Values */}
         <div className="mt-10 md:mt-14">
-          <h2 className="text-[28px] md:text-[34px] font-black mb-6"
-            style={{ fontFamily: 'Playfair Display, serif', color: '#cf2e2e' }}>
-            Our Core Values
+          <h2 className="text-[28px] md:text-[34px] font-bold mb-6"
+            style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
+            Core Values
           </h2>
           <ul className="space-y-3">
             {['Hygiene', 'Food Quality Assurance', 'Irresistible Taste', 'First Class Service', 'Quality Staffs'].map((val) => (
               <li key={val} className="flex items-center gap-3 text-gray-800 text-[15px] md:text-base">
-                <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: '#cf2e2e' }} />
+                <span className="w-2 h-2 rounded-full shrink-0 bg-gray-400" />
                 {val}
               </li>
             ))}
@@ -66,8 +65,8 @@ export default function AboutPage() {
 
         {/* Catering Services */}
         <div className="mt-10 md:mt-14">
-          <h2 className="text-[28px] md:text-[34px] font-black mb-2"
-            style={{ fontFamily: 'Playfair Display, serif', color: '#cf2e2e' }}>
+          <h2 className="text-[28px] md:text-[34px] font-bold mb-2"
+            style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
             Outdoor Catering Services
           </h2>
           <p className="text-gray-600 text-[15px] mb-6">We also provide Outdoor Catering Services for:</p>
@@ -79,25 +78,13 @@ export default function AboutPage() {
               { label: 'Private Homes', image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80' },
             ].map((s) => (
               <div key={s.label} className="text-center">
-                <div className="aspect-square rounded-lg overflow-hidden mb-2">
+                <div className="aspect-square rounded-xl overflow-hidden mb-2">
                   <img src={s.image} alt={s.label} className="w-full h-full object-cover" />
                 </div>
                 <p className="text-sm font-semibold text-gray-800">{s.label}</p>
               </div>
             ))}
           </div>
-        </div>
-
-        {/* CTA */}
-        <div className="mt-10 md:mt-14 text-center py-8 rounded-xl" style={{ background: '#FFC107' }}>
-          <p className="text-lg font-black text-gray-900 mb-3" style={{ fontFamily: 'Playfair Display, serif' }}>
-            Ready to dine like royalty?
-          </p>
-          <Link to="/menu"
-            className="inline-block px-6 py-2.5 text-sm font-bold text-white rounded"
-            style={{ background: '#cf2e2e' }}>
-            View Our Menu
-          </Link>
         </div>
       </div>
     </div>
