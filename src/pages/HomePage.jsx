@@ -73,6 +73,7 @@ const Dots = ({ count, active, onSelect }) => (
 export default function HomePage() {
   const hero = useCarousel(HERO_SLIDES.length, 5000);
   const catCarousel = useCarousel(CATEGORY_CARDS.length, 5000);
+  const locCarousel = useCarousel(Math.ceil(LOCATIONS.length / 2), 6000);
   const arcadeCarousel = useCarousel(ARCADE_IMAGES.length, 3000);
 
   const visibleCats = [];
@@ -218,53 +219,65 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* === 7. LOCATIONS === */}
-      <section className="py-16 px-6 md:px-12" style={{ background: '#fff' }}>
-        <div className="max-w-5xl mx-auto text-center">
-          <h2 className="mb-1"
-            style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 700, color: '#333' }}>
+      {/* === 7. LOCATIONS (yellow bg, 2-at-a-time carousel with building images) === */}
+      <section className="py-16 px-6 md:px-12" style={{ background: '#FFC107' }}>
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="mb-2"
+            style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(26px,3vw,40px)', fontWeight: 700, color: '#cf2e2e', fontStyle: 'italic' }}>
             We have outlets nearby,
           </h2>
-          <p className="text-gray-400 text-[11px] uppercase tracking-[.3em] mb-10 font-medium">Find one closest to you</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {LOCATIONS.map((loc) => (
-              <div key={loc.id}>
-                <h3 className="font-bold text-gray-900 text-sm mb-4">{loc.name}</h3>
-                <div className="space-y-2">
-                  <a href={loc.whatsapp} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold text-white rounded hover:opacity-90 transition"
-                    style={{ background: '#cf2e2e' }}>
-                    <MessageCircle size={12} /> Chat to Order
-                  </a>
-                  <a href={loc.maps} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold text-gray-600 rounded border border-gray-300 hover:bg-gray-100 transition">
-                    <MapPin size={12} /> Locate on Map
-                  </a>
-                </div>
-              </div>
-            ))}
+          <p className="text-gray-800/60 text-[11px] uppercase tracking-[.3em] mb-10 font-semibold">Find one closest to you</p>
+          <div className="relative" style={{ padding: '0 48px' }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {[locCarousel.index * 2, locCarousel.index * 2 + 1].map((li) => {
+                const loc = LOCATIONS[li % LOCATIONS.length];
+                return (
+                  <div key={loc.id}>
+                    <h3 className="font-bold text-gray-900 text-lg mb-4">{loc.name}</h3>
+                    <div className="rounded-xl overflow-hidden mb-4 bg-white shadow-md" style={{ border: '4px solid #fff' }}>
+                      <img src={loc.image} alt={loc.name} className="w-full aspect-[16/10] object-cover" />
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <a href={loc.whatsapp} target="_blank" rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 py-3 text-sm font-bold text-white rounded hover:opacity-90 transition"
+                        style={{ background: '#cf2e2e' }}>
+                        <MessageCircle size={16} /> Chat to Order
+                      </a>
+                      <a href={loc.maps} target="_blank" rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 py-3 text-sm font-bold text-white rounded hover:opacity-90 transition"
+                        style={{ background: '#cf2e2e' }}>
+                        <MapPin size={16} /> Locate on Map
+                      </a>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <Arrow dir="left" onClick={locCarousel.prev} />
+            <Arrow dir="right" onClick={locCarousel.next} />
           </div>
+          <Dots count={Math.ceil(LOCATIONS.length / 2)} active={locCarousel.index} onSelect={locCarousel.setIndex} />
         </div>
       </section>
 
-      {/* === 8. ARCADE === */}
-      <section className="py-16" style={{ background: '#f7f7f7' }}>
+      {/* === 8. ARCADE (cream bg, red heading, wide carousel with dots) === */}
+      <section className="py-16" style={{ background: '#fdf6e3' }}>
         <div className="text-center px-6 mb-8">
-          <h2 className="mb-1"
-            style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 700, color: '#333' }}>
+          <h2 className="mb-2"
+            style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(26px,3vw,40px)', fontWeight: 700, color: '#cf2e2e', fontStyle: 'italic' }}>
             Arcade Center for Kiddies
           </h2>
-          <p className="text-gray-500 text-[11px] uppercase tracking-[.25em] font-medium">Location — Ikeja</p>
-          <p className="text-gray-400 text-[11px] uppercase tracking-[.2em] mt-1">opens between 11 AM and 10 PM daily every Friday to Sunday</p>
-          <p className="text-gray-400 text-[11px] uppercase tracking-[.2em]">Also open during all holidays</p>
+          <p className="text-gray-600 text-[12px] uppercase tracking-[.25em] font-semibold">Location — Ikeja</p>
+          <p className="text-gray-500 text-[12px] uppercase tracking-[.2em] mt-2">Opens between 11 AM and 10 PM daily every Friday to Sunday</p>
+          <p className="text-gray-500 text-[12px] uppercase tracking-[.2em]">Also open during all holidays</p>
         </div>
-        <div className="relative max-w-5xl mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-[2px] overflow-hidden rounded-lg">
-            {[0, 1, 2, 3].map((off) => {
+        <div className="relative max-w-6xl mx-auto px-6">
+          <div className="flex gap-[3px] overflow-hidden">
+            {[0, 1, 2, 3, 4].map((off) => {
               const idx = (arcadeCarousel.index + off) % ARCADE_IMAGES.length;
               return (
-                <div key={off} className="aspect-[3/4]">
-                  <img src={ARCADE_IMAGES[idx]} alt={`Arcade ${idx + 1}`} className="w-full h-full object-cover" />
+                <div key={off} className="shrink-0" style={{ width: '25%' }}>
+                  <img src={ARCADE_IMAGES[idx]} alt={`Arcade ${idx + 1}`} className="w-full h-auto object-cover" style={{ borderRadius: 8 }} />
                 </div>
               );
             })}
@@ -272,6 +285,7 @@ export default function HomePage() {
           <Arrow dir="left" onClick={arcadeCarousel.prev} dark />
           <Arrow dir="right" onClick={arcadeCarousel.next} dark />
         </div>
+        <Dots count={ARCADE_IMAGES.length} active={arcadeCarousel.index} onSelect={arcadeCarousel.setIndex} />
       </section>
     </div>
   );

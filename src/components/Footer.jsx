@@ -43,9 +43,11 @@ export default function Footer() {
               <input
                 type="email"
                 placeholder="Email"
-                className="flex-1 px-3 py-2 border border-gray-600 rounded-l-lg text-sm outline-none focus:border-[#FFC107] bg-[#2a2a2a] text-white placeholder-gray-500"
+                className="flex-1 px-3 py-2 rounded-l-lg text-sm outline-none text-gray-800 placeholder-gray-400"
+                style={{ background: '#fdf6e3', border: '1px solid #e5d9b8' }}
               />
-              <button className="px-4 py-2 bg-[#2a2a2a] border border-l-0 border-gray-600 rounded-r-lg text-xs font-bold text-gray-300 hover:bg-[#333] transition-colors uppercase">
+              <button className="px-4 py-2 rounded-r-lg text-xs font-bold text-gray-700 hover:opacity-80 transition-colors uppercase"
+                style={{ background: '#fdf6e3', border: '1px solid #e5d9b8', borderLeft: 'none' }}>
                 Subscribe
               </button>
             </div>
