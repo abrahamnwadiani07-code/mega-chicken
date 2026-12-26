@@ -2,7 +2,7 @@ export const LOCATIONS = [
   {
     id: "ikota-lekki",
     name: "Ikota, Lekki",
-    shortName: "Ikota Lekki Outlet",
+    shortName: "Ikota Lekki",
     address: "Ikota Shopping Complex, VGC, Lekki, Lagos",
     city: "Lagos",
     area: "Lekki",
@@ -16,7 +16,7 @@ export const LOCATIONS = [
   {
     id: "elf-lekki",
     name: "Elf, Lekki",
-    shortName: "Elf Lekki Outlet",
+    shortName: "Elf Lekki",
     address: "Elf Bus Stop, Lekki Phase 1, Lagos",
     city: "Lagos",
     area: "Lekki",
@@ -30,7 +30,7 @@ export const LOCATIONS = [
   {
     id: "ikeja",
     name: "Ikeja",
-    shortName: "Ikeja Outlet",
+    shortName: "Ikeja",
     address: "Ikeja City Mall, Alausa, Ikeja, Lagos",
     city: "Lagos",
     area: "Ikeja",
@@ -45,7 +45,7 @@ export const LOCATIONS = [
   {
     id: "festac",
     name: "Festac",
-    shortName: "Festac Outlet",
+    shortName: "Festac",
     address: "Festac Town, Lagos",
     city: "Lagos",
     area: "Festac",

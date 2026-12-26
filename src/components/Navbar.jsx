@@ -7,17 +7,10 @@ import { LOCATIONS } from '../data/locations';
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [orderOpen, setOrderOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { itemCount, toggleCart } = useCart();
   const location = useLocation();
   const dropdownRef = useRef(null);
   const isHome = location.pathname === '/';
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => { setMobileOpen(false); setOrderOpen(false); }, [location.pathname]);
 
@@ -29,20 +22,15 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  // On homepage: always transparent. On other pages: always white.
+  // Homepage: transparent. Other pages: dark (#333).
   const transparent = isHome && !mobileOpen;
-  const linkColor = transparent ? 'text-white' : 'text-gray-700';
-  const iconColor = transparent ? 'text-white' : 'text-gray-600';
+  const navBg = transparent ? 'transparent' : '#333';
 
   return (
     <>
       <nav
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-        style={{
-          background: transparent ? 'transparent' : 'rgba(255,255,255,0.98)',
-          backdropFilter: transparent ? 'none' : 'blur(8px)',
-          boxShadow: !transparent && scrolled ? '0 2px 12px rgba(0,0,0,0.08)' : 'none',
-        }}
+        style={{ background: navBg }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-[72px]">
@@ -57,13 +45,13 @@ export default function Navbar() {
 
             {/* Nav + Right Side grouped together */}
             <div className="flex items-center gap-6 md:gap-8">
-              <Link to="/menu" className={`hidden md:block text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
+              <Link to="/menu" className="hidden md:block text-sm font-semibold text-white hover:text-[#FFC107] transition-colors">
                 Our Menu
               </Link>
-              <Link to="/about" className={`hidden md:block text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
+              <Link to="/about" className="hidden md:block text-sm font-semibold text-white hover:text-[#FFC107] transition-colors">
                 About us
               </Link>
-              <Link to="/contact" className={`hidden md:block text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
+              <Link to="/contact" className="hidden md:block text-sm font-semibold text-white hover:text-[#FFC107] transition-colors">
                 Careers
               </Link>
 
@@ -76,28 +64,18 @@ export default function Navbar() {
                   ORDER NOW <ChevronDown size={14} className={`transition-transform ${orderOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {orderOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-50">
-                    <div className="p-3 bg-[#cf2e2e] text-white text-center text-xs font-bold uppercase tracking-wider">
-                      Chat to Order via WhatsApp
-                    </div>
+                  <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-100 overflow-hidden z-50">
                     {LOCATIONS.map((loc) => (
                       <a
                         key={loc.id}
                         href={loc.whatsapp}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between px-4 py-3 hover:bg-[#FFC107]/10 border-b border-gray-50 transition-colors"
+                        className="block px-5 py-3 text-sm text-gray-700 hover:bg-[#FFC107]/10 border-b border-gray-50 transition-colors"
                       >
-                        <span className="text-sm font-semibold text-gray-800">{loc.name}</span>
-                        <span className="text-xs text-gray-500">{loc.phone}</span>
+                        Order from {loc.shortName || loc.name}
                       </a>
                     ))}
-                    <Link
-                      to="/menu"
-                      className="block text-center px-4 py-3 bg-[#FFC107] text-gray-900 text-sm font-bold hover:bg-[#e5ac00] transition-colors"
-                    >
-                      Order Online
-                    </Link>
                   </div>
                 )}
               </div>
@@ -105,7 +83,7 @@ export default function Navbar() {
               {/* Cart */}
               <button
                 onClick={toggleCart}
-                className={`relative p-2 ${iconColor} hover:text-[#FFC107] transition-colors`}
+                className="relative p-2 text-white hover:text-[#FFC107] transition-colors"
               >
                 <ShoppingBag size={22} />
                 {itemCount > 0 && (
@@ -118,7 +96,7 @@ export default function Navbar() {
               {/* Mobile menu toggle */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className={`md:hidden p-2 ${iconColor} hover:text-[#FFC107]`}
+                className="md:hidden p-2 text-white hover:text-[#FFC107]"
               >
                 {mobileOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -128,7 +106,7 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="md:hidden bg-white border-t border-gray-100">
+          <div className="md:hidden bg-[#333] border-t border-gray-600">
             <div className="px-4 py-3 space-y-1">
               {[
                 { label: 'Our Menu', path: '/menu' },
@@ -138,32 +116,25 @@ export default function Navbar() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className="block px-4 py-3 rounded-lg text-sm font-semibold text-gray-700 hover:bg-[#FFC107]/10 hover:text-[#cf2e2e] transition-colors"
+                  className="block px-4 py-3 rounded-lg text-sm font-semibold text-white hover:bg-white/10 transition-colors"
                 >
                   {link.label}
                 </Link>
               ))}
-              <div className="pt-2 border-t border-gray-100 mt-2">
-                <p className="px-4 py-2 text-xs font-bold text-[#cf2e2e] uppercase tracking-wider">Order via WhatsApp</p>
+              <div className="pt-2 border-t border-gray-600 mt-2">
+                <p className="px-4 py-2 text-xs font-bold text-[#FFC107] uppercase tracking-wider">Order Now</p>
                 {LOCATIONS.map((loc) => (
                   <a
                     key={loc.id}
                     href={loc.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-[#FFC107]/10 rounded-lg"
+                    className="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-white/10 rounded-lg"
                   >
-                    <span className="font-semibold">{loc.name}</span>
-                    <span className="text-xs text-gray-400">{loc.phone}</span>
+                    Order from {loc.shortName || loc.name}
                   </a>
                 ))}
               </div>
-              <Link
-                to="/menu"
-                className="block text-center mt-2 px-4 py-3 bg-[#FFC107] hover:bg-[#e5ac00] text-gray-900 text-sm font-bold rounded-xl transition-all"
-              >
-                Order Online
-              </Link>
             </div>
           </div>
         )}

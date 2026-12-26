@@ -31,62 +31,75 @@ export default function MenuPage() {
   const filtered = MENU_ITEMS.filter((item) => item.category === activeCat);
 
   return (
-    <div className="min-h-screen pt-16 md:pt-[72px]" style={{ background: '#fff' }}>
-      {/* Header — simple, centered, white bg like original */}
-      <div className="py-10 md:py-14 px-5 md:px-10 text-center" style={{ background: '#fff' }}>
-        <h1 className="text-[36px] md:text-[48px] font-bold text-gray-900"
+    <div className="min-h-screen pt-16 md:pt-[72px]"
+      style={{ background: '#faf6ef url("https://www.megachicken.com.ng/wp-content/uploads/2024/06/food-and-drinks-doddle.jpeg") center/cover fixed' }}>
+
+      {/* Yellow banner with "Menu" */}
+      <div style={{ background: '#FFC107' }} className="py-4 text-center">
+        <h1 className="text-[28px] md:text-[36px] font-bold text-gray-900"
           style={{ fontFamily: "'Playfair Display', serif" }}>
           Menu
         </h1>
-        <p className="text-gray-600 text-base md:text-lg mt-2">There's a meal for you</p>
-        <p className="text-gray-400 text-sm mt-1">Select your craving from our wide array of belly satisfying meals</p>
       </div>
 
-      {/* Category Tabs */}
-      <div className="sticky top-16 md:top-[72px] z-30 bg-white border-b border-gray-200">
-        <div className="max-w-[900px] mx-auto px-4 overflow-x-auto scrollbar-hide">
-          <div className="flex justify-center gap-0 min-w-max">
-            {MENU_CATEGORIES.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => handleCat(cat.id)}
-                className="px-5 md:px-7 py-3.5 text-sm font-semibold uppercase tracking-wider transition-all border-b-[3px] whitespace-nowrap"
-                style={{
-                  borderColor: activeCat === cat.id ? '#cf2e2e' : 'transparent',
-                  color: activeCat === cat.id ? '#cf2e2e' : '#888',
-                  background: 'transparent',
-                }}
-              >
-                {cat.name}
-              </button>
-            ))}
-          </div>
+      {/* There's a meal for you */}
+      <div className="py-10 md:py-14 px-5 text-center">
+        <h2 className="text-[28px] md:text-[38px] font-bold text-gray-900 mb-3"
+          style={{ fontFamily: "'Playfair Display', serif" }}>
+          There's a meal for you
+        </h2>
+        <p className="text-gray-600 text-sm md:text-base">
+          Select your craving from our wide array of belly satisfying meals
+        </p>
+        <div className="w-24 h-[2px] bg-gray-300 mx-auto mt-5" />
+      </div>
+
+      {/* Category Tabs — red pill for active, text for others */}
+      <div className="px-4 mb-8">
+        <div className="max-w-[1100px] mx-auto flex flex-wrap justify-center gap-2 md:gap-4">
+          {MENU_CATEGORIES.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => handleCat(cat.id)}
+              className="px-5 md:px-7 py-2.5 text-xs md:text-sm font-bold uppercase tracking-wider transition-all rounded"
+              style={{
+                background: activeCat === cat.id ? '#cf2e2e' : 'transparent',
+                color: activeCat === cat.id ? '#fff' : '#cf2e2e',
+              }}
+            >
+              {cat.name}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Menu Items — stacked list like original */}
-      <div className="max-w-[800px] mx-auto px-5 md:px-10 py-8">
-        {/* Category intro */}
+      {/* Category intro */}
+      <div className="max-w-[1200px] mx-auto px-5 md:px-10 mb-6">
         {CATEGORY_INTROS[activeCat] && (
-          <p className="text-gray-500 text-sm italic mb-6 text-center">{CATEGORY_INTROS[activeCat]}</p>
+          <p className="text-gray-800 text-base md:text-lg font-semibold">{CATEGORY_INTROS[activeCat]}</p>
         )}
+      </div>
 
+      {/* Menu Items — 4-column grid with images like original */}
+      <div className="max-w-[1200px] mx-auto px-5 md:px-10 pb-14">
         {filtered.length === 0 ? (
           <p className="text-center text-gray-400 py-10">No items in this category</p>
         ) : (
-          <div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8">
             {filtered.map((item) => (
-              <div key={item.id} className="py-5 border-b border-gray-100">
-                <h3 className="font-semibold text-gray-900 text-[15px] leading-snug">{item.name}</h3>
-                {item.description && (
-                  <p className="text-gray-400 text-sm mt-1 leading-relaxed">{item.description}</p>
+              <div key={item.id}>
+                <p className="text-gray-800 text-sm font-medium mb-2 min-h-[40px]">{item.name}</p>
+                {item.image && (
+                  <div className="aspect-[4/3] rounded-lg overflow-hidden mb-3">
+                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                  </div>
                 )}
                 <button
                   onClick={() => setSelectedItem(item)}
-                  className="mt-3 px-5 py-2 text-xs font-bold text-white rounded transition-all hover:opacity-90"
-                  style={{ background: '#17a2b8' }}
+                  className="w-full py-2.5 text-xs font-bold text-white uppercase tracking-wider rounded transition-all hover:opacity-90"
+                  style={{ background: '#cf2e2e' }}
                 >
-                  Order Now
+                  ORDER NOW
                 </button>
               </div>
             ))}
