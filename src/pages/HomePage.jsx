@@ -8,29 +8,29 @@ const MC_BANNER = 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/ban
 const BANNER_NEW = 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken-new-2.jpg';
 
 const HERO_SLIDES = [
-  { title: 'African', subtitle: 'Bringing home the richness.', cta: 'Taste it', link: '/menu?category=african', image: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=1920&q=80' },
-  { title: 'Breakfast', subtitle: 'Morning Goodness for a Fresh Start', cta: 'Enjoy breakfast with us!', link: '/menu?category=breakfast', image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=1920&q=80' },
-  { title: 'Fast Food', subtitle: 'Quick Bites, Big Flavors.', cta: 'Grab yours', link: '/menu?category=fast-food', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1920&q=80' },
-  { title: 'Chinese', subtitle: 'Take your taste buds on a trip around the world.', cta: 'Try it', link: '/menu?category=chinese', image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1920&q=80' },
-  { title: 'Bakery', subtitle: 'Delight in every bite.', cta: 'Get a treat', link: '/menu?category=bakery', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1920&q=80' },
-  { title: 'Pizzeria', subtitle: 'Just how you want it.', cta: 'Grab a slice', link: '/menu?category=pizzeria', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1920&q=80' },
+  { title: 'African', subtitle: 'Bringing home the richness.', cta: 'Taste it', link: '/menu?category=african', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken1.jpg' },
+  { title: 'Breakfast', subtitle: 'Morning Goodness for a Fresh Start', cta: 'Enjoy breakfast with us!', link: '/menu?category=breakfast', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken2.jpg' },
+  { title: 'Fast Food', subtitle: 'Quick Bites, Big Flavors.', cta: 'Grab yours', link: '/menu?category=fast-food', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken6.jpg' },
+  { title: 'Chinese', subtitle: 'Take your taste buds on a trip around the world.', cta: 'Try it', link: '/menu?category=chinese', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken3.jpg' },
+  { title: 'Bakery', subtitle: 'Delight in every bite.', cta: 'Get a treat', link: '/menu?category=bakery', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken5.jpg' },
+  { title: 'Pizzeria', subtitle: 'Just how you want it.', cta: 'Grab a slice', link: '/menu?category=pizzeria', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken4.jpg' },
 ];
 
 const GALLERY = [
-  'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800&q=80',
-  'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
-  'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&q=80',
-  'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=800&q=80',
-  'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80',
+  'https://www.megachicken.com.ng/wp-content/uploads/2024/06/Mega-Yam-egg-sauce-and-fried-croaker-min-scaled.jpg',
+  'https://www.megachicken.com.ng/wp-content/uploads/2023/03/Interior-2.jpeg',
+  'https://www.megachicken.com.ng/wp-content/uploads/2024/06/Spaghetti-jollof-and-stewed-turkey-min-scaled.jpg',
+  'https://www.megachicken.com.ng/wp-content/uploads/2024/06/Mega-rice-curry-chicken-min-scaled.jpg',
+  'https://www.megachicken.com.ng/wp-content/uploads/2024/06/Yellow-garri-bitterleaf-soup-ponmo-beef-and-saki-min-scaled.jpg',
 ];
 
 const CATEGORY_CARDS = [
-  { name: 'African', image: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=80', link: '/menu?category=african' },
-  { name: 'Bakery', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80', link: '/menu?category=bakery' },
-  { name: 'Breakfast', image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600&q=80', link: '/menu?category=breakfast' },
-  { name: 'Chinese', image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80', link: '/menu?category=chinese' },
-  { name: 'Fast Food', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80', link: '/menu?category=fast-food' },
-  { name: 'Pizzarie', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80', link: '/menu?category=pizzeria' },
+  { name: 'African', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken1.jpg', link: '/menu?category=african' },
+  { name: 'Bakery', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken5.jpg', link: '/menu?category=bakery' },
+  { name: 'Breakfast', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken2.jpg', link: '/menu?category=breakfast' },
+  { name: 'Chinese', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken3.jpg', link: '/menu?category=chinese' },
+  { name: 'Fast Food', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken6.jpg', link: '/menu?category=fast-food' },
+  { name: 'Pizzarie', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken4.jpg', link: '/menu?category=pizzeria' },
 ];
 
 const ARCADE_IMAGES = [
