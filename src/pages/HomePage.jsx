@@ -122,7 +122,7 @@ export default function HomePage() {
           <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(28px,3vw,42px)', fontWeight: 700, color: '#cf2e2e', marginBottom: 24 }}>
             Food Of The Royals
           </h2>
-          <div style={{ textAlign: 'left', fontSize: 15, lineHeight: 1.8, color: '#555' }}>
+          <div style={{ textAlign: 'center', fontSize: 15, lineHeight: 1.8, color: '#555' }}>
             <p style={{ marginBottom: 16 }}>At Mega Chicken, we celebrate global flavors brought to life by culinary masters. From international delights to local favorites, we have something to tantalize every taste bud.</p>
             <p style={{ marginBottom: 16 }}>Each bite is a journey for your senses, a testament to the fresh, high-quality ingredients we use.</p>
             <p style={{ marginBottom: 16 }}>Mega Chicken is more than fine dining — it's a family haven! Our "Fantasy Land" arcade bursts with games, keeping kids entertained for hours. It's the perfect place to create lasting memories.</p>
