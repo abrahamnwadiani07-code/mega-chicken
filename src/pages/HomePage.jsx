@@ -45,25 +45,17 @@ function useCarousel(length, interval = 5000) {
   return { index, setIndex, next, prev };
 }
 
-function SliderArrow({ direction, onClick }) {
-  const isLeft = direction === 'left';
+const Arrow = ({ dir, onClick, variant = 'light' }) => {
+  const cls = variant === 'dark'
+    ? 'text-white/60 hover:text-white'
+    : 'w-9 h-9 rounded-full bg-white shadow-lg text-gray-500 hover:text-gray-900';
   return (
     <button onClick={onClick}
-      className={`absolute ${isLeft ? 'left-4 md:left-6' : 'right-4 md:right-6'} top-1/2 -translate-y-1/2 z-10 text-white/70 hover:text-white transition-colors`}>
-      {isLeft ? <ChevronLeft size={40} strokeWidth={1.5} /> : <ChevronRight size={40} strokeWidth={1.5} />}
+      className={`absolute ${dir === 'left' ? 'left-2 md:left-4' : 'right-2 md:right-4'} top-1/2 -translate-y-1/2 z-10 flex items-center justify-center transition-colors ${cls}`}>
+      {dir === 'left' ? <ChevronLeft size={32} strokeWidth={1.5} /> : <ChevronRight size={32} strokeWidth={1.5} />}
     </button>
   );
-}
-
-function CardArrow({ direction, onClick }) {
-  const isLeft = direction === 'left';
-  return (
-    <button onClick={onClick}
-      className={`absolute ${isLeft ? '-left-5' : '-right-5'} top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white shadow-lg flex items-center justify-center text-gray-600 hover:text-gray-900 transition-colors`}>
-      {isLeft ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
-    </button>
-  );
-}
+};
 
 export default function HomePage() {
   const hero = useCarousel(HERO_SLIDES.length, 5000);
@@ -74,166 +66,141 @@ export default function HomePage() {
   for (let i = 0; i < 3; i++) visibleCats.push(CATEGORY_CARDS[(catCarousel.index + i) % CATEGORY_CARDS.length]);
 
   return (
-    <div>
+    <div style={{ background: '#fff' }}>
 
-      {/* ══ 1. HERO CAROUSEL — full viewport ══ */}
-      <section className="relative w-full" style={{ height: '100vh', minHeight: 500 }}>
-        {HERO_SLIDES.map((slide, i) => (
-          <div key={i} className="absolute inset-0 transition-opacity duration-500"
+      {/* === HERO === */}
+      <section className="relative w-full" style={{ height: '100vh', minHeight: 550 }}>
+        {HERO_SLIDES.map((s, i) => (
+          <div key={i} className="absolute inset-0 transition-opacity duration-700"
             style={{ opacity: hero.index === i ? 1 : 0, zIndex: hero.index === i ? 1 : 0 }}>
-            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${slide.image})` }} />
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.05) 65%)' }} />
-            <div className="absolute bottom-16 md:bottom-24 left-6 md:left-14 z-10 max-w-lg">
-              <h2 className="text-[50px] md:text-[70px] lg:text-[90px] font-bold text-white leading-none mb-4"
-                style={{ fontFamily: "'Playfair Display', serif" }}>
-                {slide.title}
+            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${s.image})` }} />
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(0,0,0,.45) 0%, transparent 60%)' }} />
+            <div className="absolute bottom-[12%] left-[4%] z-10" style={{ maxWidth: 500 }}>
+              <h2 className="text-white leading-[.95] mb-3"
+                style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(48px,8vw,90px)', fontWeight: 700 }}>
+                {s.title}
               </h2>
-              <p className="text-white/80 text-[15px] md:text-[17px] leading-relaxed mb-6">
-                {slide.subtitle}
+              <p className="text-white/80 italic mb-5" style={{ fontSize: 'clamp(14px,1.2vw,17px)' }}>
+                {s.subtitle}
               </p>
-              <Link to={slide.link}
-                className="inline-block px-8 py-3 text-gray-900 text-sm font-semibold tracking-wide rounded hover:opacity-90 transition-all"
-                style={{ background: '#FFC107' }}>
-                {slide.cta}
+              <Link to={s.link}
+                className="inline-block px-7 py-3 rounded text-sm font-semibold hover:brightness-110 transition"
+                style={{ background: '#FFC107', color: '#1a1a1a' }}>
+                {s.cta}
               </Link>
             </div>
           </div>
         ))}
-        <SliderArrow direction="left" onClick={hero.prev} />
-        <SliderArrow direction="right" onClick={hero.next} />
+        <Arrow dir="left" onClick={hero.prev} variant="dark" />
+        <Arrow dir="right" onClick={hero.next} variant="dark" />
       </section>
 
-      {/* ══ 2. EASIEST WAY TO ORDER ══ */}
-      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#fff' }}>
-        <div className="max-w-[1140px] mx-auto text-center">
-          <h2 className="text-[28px] md:text-[36px] font-bold text-gray-900 mb-6"
-            style={{ fontFamily: "'Playfair Display', serif" }}>
-            Easiest way to place your order
+      {/* === EASIEST WAY TO ORDER === */}
+      <section className="text-center py-12 px-4" style={{ background: '#fff' }}>
+        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(26px,3vw,40px)', fontWeight: 700 }}
+          className="text-gray-900 mb-4">
+          Easiest way to place your order
+        </h2>
+        <a href="https://www.megachicken.com.ng/locations/" target="_blank" rel="noopener noreferrer"
+          className="inline-block px-6 py-2 text-sm font-bold text-white rounded"
+          style={{ background: '#cf2e2e' }}>
+          Chat With Us
+        </a>
+      </section>
+
+      {/* === BANNER === */}
+      <section className="px-4 pb-8" style={{ background: '#fff' }}>
+        <div className="max-w-5xl mx-auto">
+          <img src={MC_BANNER} alt="Mega Chicken" className="w-full h-auto block" style={{ borderRadius: 8 }} />
+        </div>
+      </section>
+
+      {/* === FOOD OF THE ROYALS === */}
+      <section className="py-16 px-4" style={{ background: '#fff' }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <img src={MC_LOGO} alt="Mega Chicken" className="mx-auto mb-6" style={{ height: 120 }} />
+          <h2 className="mb-6"
+            style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(28px,3vw,42px)', fontWeight: 700, color: '#cf2e2e' }}>
+            Food Of The Royals
           </h2>
-          <a href={LOCATIONS[0].whatsapp} target="_blank" rel="noopener noreferrer"
-            className="inline-block px-8 py-3 text-sm font-bold text-white rounded transition-colors mb-10"
-            style={{ background: '#cf2e2e' }}>
-            Chat With Us
-          </a>
-        </div>
-      </section>
-
-      {/* ══ 3. BANNER IMAGE ══ */}
-      <section className="px-5 md:px-10 pb-10" style={{ background: '#fff' }}>
-        <div className="max-w-[1140px] mx-auto">
-          <img src={MC_BANNER} alt="Mega Chicken" className="w-full h-auto rounded-lg" />
-        </div>
-      </section>
-
-      {/* ══ 4. FOOD OF THE ROYALS ══ */}
-      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#fff' }}>
-        <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row items-start gap-8 md:gap-14">
-          <div className="md:w-[220px] shrink-0 flex justify-center md:justify-start md:pt-4">
-            <img src={MC_LOGO} alt="Mega Chicken Logo" className="w-44 md:w-[200px] h-auto" />
-          </div>
-          <div className="md:flex-1">
-            <h2 className="text-[32px] md:text-[42px] font-bold leading-tight mb-5"
-              style={{ fontFamily: "'Playfair Display', serif", color: '#cf2e2e' }}>
-              Food Of The Royals
-            </h2>
-            <div className="space-y-4 text-gray-600 leading-relaxed text-[15px]">
-              <p>At Mega Chicken, we celebrate global flavors brought to life by culinary masters. From international delights to local favorites, we have something to tantalize every taste bud.</p>
-              <p>Each bite is a journey for your senses, a testament to the fresh, high-quality ingredients we use.</p>
-              <p>Mega Chicken is more than fine dining — it's a family haven! Our "Fantasy Land" arcade bursts with games, keeping kids entertained for hours. It's the perfect place to create lasting memories.</p>
-              <p className="font-semibold text-gray-800 uppercase tracking-wide text-sm pt-1">
-                CRAVING A ROYAL FEAST? Be served as a royal at mega chicken.
-              </p>
-            </div>
+          <div className="text-gray-600 leading-relaxed space-y-4 text-[15px] max-w-2xl mx-auto text-left">
+            <p>At Mega Chicken, we celebrate global flavors brought to life by culinary masters. From international delights to local favorites, we have something to tantalize every taste bud.</p>
+            <p>Each bite is a journey for your senses, a testament to the fresh, high-quality ingredients we use.</p>
+            <p>Mega Chicken is more than fine dining — it's a family haven! Our "Fantasy Land" arcade bursts with games, keeping kids entertained for hours. It's the perfect place to create lasting memories.</p>
+            <p className="font-semibold text-gray-800 uppercase tracking-wide text-sm pt-2">
+              CRAVING A ROYAL FEAST? Be served as a royal at mega chicken.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* ══ 5. CATEGORY CAROUSEL — 3 visible, no gaps ══ */}
-      <section className="py-10 px-5 md:px-10" style={{ background: '#fff' }}>
-        <div className="max-w-[1100px] mx-auto relative px-8">
-          <div className="grid grid-cols-3 gap-0">
-            {visibleCats.map((cat, i) => (
-              <Link key={cat.name + i} to={cat.link} className="group block overflow-hidden relative">
+      {/* === CATEGORY CAROUSEL === */}
+      <section className="py-8 px-4" style={{ background: '#fff' }}>
+        <div className="max-w-[960px] mx-auto relative" style={{ padding: '0 40px' }}>
+          <div className="grid grid-cols-3 gap-[2px]">
+            {visibleCats.map((c, i) => (
+              <Link key={c.name + i} to={c.link} className="group block relative overflow-hidden" style={{ borderRadius: 12 }}>
                 <div className="aspect-[3/4]">
-                  <img src={cat.image} alt={cat.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src={c.image} alt={c.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 py-3 text-center bg-black/50">
-                  <span className="font-bold text-white text-sm md:text-base tracking-wide">{cat.name}</span>
+                <div className="absolute bottom-0 inset-x-0 py-3 text-center" style={{ background: 'rgba(0,0,0,.5)' }}>
+                  <span className="text-white font-bold text-sm tracking-wide">{c.name}</span>
                 </div>
               </Link>
             ))}
           </div>
-          <CardArrow direction="left" onClick={catCarousel.prev} />
-          <CardArrow direction="right" onClick={catCarousel.next} />
+          <Arrow dir="left" onClick={catCarousel.prev} />
+          <Arrow dir="right" onClick={catCarousel.next} />
         </div>
       </section>
 
-      {/* ══ 6. 7TH CONTINENT RESTAURANT ══ */}
-      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#f5f5f5' }}>
-        <div className="max-w-[1100px] mx-auto text-center">
-          <h2 className="text-[32px] md:text-[42px] font-bold mb-2"
-            style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
+      {/* === 7TH CONTINENT === */}
+      <section className="py-16 px-4" style={{ background: '#fff' }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="mb-1"
+            style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(26px,3vw,42px)', fontWeight: 700, color: '#333' }}>
             7th Continent Restaurant
           </h2>
-          <p className="text-gray-500 text-xs md:text-sm uppercase tracking-widest mb-1">
-            Continental & Chinese, A La Carte Meals
-          </p>
-          <p className="text-gray-400 text-xs uppercase tracking-widest mb-8">
-            opens between 11am and 10pm daily
-          </p>
-          <div className="aspect-video w-full rounded-lg overflow-hidden shadow-lg bg-black">
+          <p className="text-gray-500 text-xs uppercase tracking-[.25em] mb-0.5">Continental & Chinese, A La Carte Meals</p>
+          <p className="text-gray-400 text-xs uppercase tracking-[.2em] mb-8">opens between 11am and 10pm daily</p>
+          <div className="aspect-video rounded-lg overflow-hidden shadow-lg bg-black">
             <iframe className="w-full h-full"
               src="https://www.youtube.com/embed/gjFoPTl5Fng"
-              title="7th Continent Restaurant"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen />
+              title="7th Continent" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
+          </div>
+          <div className="flex flex-wrap justify-center gap-3 mt-8">
+            {[{ l: LOCATIONS[2], n: 'Ikeja' }, { l: LOCATIONS[0], n: 'Ikota' }].map(({ l, n }) => (
+              <a key={n} href={l.whatsapp} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white rounded hover:opacity-90 transition"
+                style={{ background: '#cf2e2e' }}>
+                <MessageCircle size={14} /> Chat to Order - {n}
+              </a>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ══ 7. CHAT TO ORDER BUTTONS ══ */}
-      <section className="py-8 px-5 md:px-10" style={{ background: '#f5f5f5' }}>
-        <div className="flex flex-wrap justify-center gap-4">
-          {[
-            { loc: LOCATIONS[2], label: 'Ikeja' },
-            { loc: LOCATIONS[0], label: 'Ikota' },
-          ].map(({ loc, label }) => (
-            <a key={label} href={loc.whatsapp} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 font-bold rounded text-sm text-white transition-colors hover:opacity-90"
-              style={{ background: '#cf2e2e' }}>
-              <MessageCircle size={16} /> Chat to Order - {label}
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* ══ 8. LOCATIONS ══ */}
-      <section className="py-14 md:py-20 px-5 md:px-10" style={{ background: '#fff' }}>
-        <div className="max-w-[1140px] mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-[28px] md:text-[36px] font-bold leading-tight"
-              style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
-              We have outlets nearby,
-            </h2>
-            <p className="text-gray-400 text-xs uppercase tracking-widest mt-2 font-medium">
-              Find one closest to you
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+      {/* === LOCATIONS === */}
+      <section className="py-16 px-4" style={{ background: '#f7f7f7' }}>
+        <div className="max-w-5xl mx-auto text-center">
+          <h2 className="mb-1"
+            style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 700, color: '#333' }}>
+            We have outlets nearby,
+          </h2>
+          <p className="text-gray-400 text-[11px] uppercase tracking-[.3em] mb-10 font-medium">Find one closest to you</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {LOCATIONS.map((loc) => (
-              <div key={loc.id} className="text-center">
-                <h3 className="font-bold text-gray-900 text-sm md:text-base mb-4">{loc.name}</h3>
-                <div className="flex flex-col gap-2">
+              <div key={loc.id}>
+                <h3 className="font-bold text-gray-900 text-sm mb-4">{loc.name}</h3>
+                <div className="space-y-2">
                   <a href={loc.whatsapp} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 font-semibold rounded text-xs text-white transition-colors hover:opacity-90"
+                    className="flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold text-white rounded hover:opacity-90 transition"
                     style={{ background: '#cf2e2e' }}>
-                    <MessageCircle size={13} /> Chat to Order
+                    <MessageCircle size={12} /> Chat to Order
                   </a>
                   <a href={loc.maps} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 font-semibold rounded text-xs text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors">
-                    <MapPin size={13} /> Locate on Map
+                    className="flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold text-gray-600 rounded border border-gray-300 hover:bg-gray-100 transition">
+                    <MapPin size={12} /> Locate on Map
                   </a>
                 </div>
               </div>
@@ -242,37 +209,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══ 9. ARCADE CENTER ══ */}
-      <section className="py-14 md:py-20" style={{ background: '#f5f5f5' }}>
-        <div className="text-center px-5 md:px-10 mb-8">
-          <h2 className="text-[28px] md:text-[36px] font-bold mb-2"
-            style={{ fontFamily: "'Playfair Display', serif", color: '#333' }}>
+      {/* === ARCADE === */}
+      <section className="py-16" style={{ background: '#fff' }}>
+        <div className="text-center px-4 mb-8">
+          <h2 className="mb-1"
+            style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(24px,3vw,36px)', fontWeight: 700, color: '#333' }}>
             Arcade Center for Kiddies
           </h2>
-          <p className="text-gray-500 text-xs uppercase tracking-widest font-medium">
-            Location - Ikeja
-          </p>
-          <p className="text-gray-400 text-xs uppercase tracking-widest mt-1">
-            opens between 11 AM and 10 PM daily every Friday to Sunday
-          </p>
-          <p className="text-gray-400 text-xs uppercase tracking-widest">
-            Also open during all holidays
-          </p>
+          <p className="text-gray-500 text-[11px] uppercase tracking-[.25em] font-medium">Location — Ikeja</p>
+          <p className="text-gray-400 text-[11px] uppercase tracking-[.2em] mt-1">opens between 11 AM and 10 PM daily every Friday to Sunday</p>
+          <p className="text-gray-400 text-[11px] uppercase tracking-[.2em]">Also open during all holidays</p>
         </div>
-
-        <div className="relative max-w-[1100px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 overflow-hidden rounded-lg">
-            {[0, 1, 2, 3].map((offset) => {
-              const idx = (arcadeCarousel.index + offset) % ARCADE_IMAGES.length;
+        <div className="relative max-w-5xl mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-[2px] overflow-hidden rounded-lg">
+            {[0, 1, 2, 3].map((off) => {
+              const idx = (arcadeCarousel.index + off) % ARCADE_IMAGES.length;
               return (
-                <div key={offset} className="aspect-[3/4]">
+                <div key={off} className="aspect-[3/4]">
                   <img src={ARCADE_IMAGES[idx]} alt={`Arcade ${idx + 1}`} className="w-full h-full object-cover" />
                 </div>
               );
             })}
           </div>
-          <SliderArrow direction="left" onClick={arcadeCarousel.prev} />
-          <SliderArrow direction="right" onClick={arcadeCarousel.next} />
+          <Arrow dir="left" onClick={arcadeCarousel.prev} variant="dark" />
+          <Arrow dir="right" onClick={arcadeCarousel.next} variant="dark" />
         </div>
       </section>
     </div>
