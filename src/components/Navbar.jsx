@@ -29,8 +29,8 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  // On homepage: transparent until scrolled. On other pages: always white.
-  const transparent = isHome && !scrolled && !mobileOpen;
+  // On homepage: always transparent. On other pages: always white.
+  const transparent = isHome && !mobileOpen;
   const linkColor = transparent ? 'text-white' : 'text-gray-700';
   const iconColor = transparent ? 'text-white' : 'text-gray-600';
 
@@ -41,7 +41,7 @@ export default function Navbar() {
         style={{
           background: transparent ? 'transparent' : 'rgba(255,255,255,0.98)',
           backdropFilter: transparent ? 'none' : 'blur(8px)',
-          boxShadow: scrolled ? '0 2px 12px rgba(0,0,0,0.08)' : 'none',
+          boxShadow: !transparent && scrolled ? '0 2px 12px rgba(0,0,0,0.08)' : 'none',
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
