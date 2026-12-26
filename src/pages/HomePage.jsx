@@ -92,7 +92,8 @@ export default function HomePage() {
                 {slide.subtitle}
               </p>
               <Link to={slide.link}
-                className="inline-block px-8 py-3 text-white text-sm font-medium tracking-wide border-2 border-white hover:bg-white hover:text-gray-900 transition-all">
+                className="inline-block px-8 py-3 text-gray-900 text-sm font-semibold tracking-wide rounded hover:opacity-90 transition-all"
+                style={{ background: '#FFC107' }}>
                 {slide.cta}
               </Link>
             </div>
