@@ -151,9 +151,9 @@ export default function HomePage() {
       </section>
 
       {/* === 4. FOOD OF THE ROYALS (text LEFT, logo RIGHT) === */}
-      <section className="py-16 px-6 md:px-12" style={{ background: '#fff' }}>
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start gap-8 md:gap-16">
-          <div className="md:flex-1">
+      <section className="py-16" style={{ background: '#fff' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 40px' }} className="flex flex-col md:flex-row items-start gap-8 md:gap-16">
+          <div className="md:flex-1 min-w-0">
             <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(28px,3vw,42px)', fontWeight: 700, color: '#cf2e2e', marginBottom: 20, fontStyle: 'italic' }}>
               Food Of The Royals
             </h2>
@@ -166,15 +166,15 @@ export default function HomePage() {
               </p>
             </div>
           </div>
-          <div className="md:w-[240px] shrink-0 flex justify-center md:justify-end">
-            <img src={MC_LOGO} alt="Mega Chicken Logo" style={{ width: 200, height: 'auto' }} />
+          <div className="md:w-[200px] shrink-0 flex justify-center md:justify-end">
+            <img src={MC_LOGO} alt="Mega Chicken Logo" style={{ width: 180, height: 'auto' }} />
           </div>
         </div>
       </section>
 
       {/* === 5. CATEGORY CAROUSEL (yellow bar on TOP, gaps, dots) === */}
-      <section className="py-10 px-6 md:px-12" style={{ background: '#fdf6e3' }}>
-        <div className="max-w-6xl mx-auto relative" style={{ padding: '0 48px' }}>
+      <section className="py-10" style={{ background: '#fdf6e3' }}>
+        <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 56px' }} className="relative">
           <div className="grid grid-cols-3 gap-5">
             {visibleCats.map((c, i) => (
               <Link key={c.name + i} to={c.link} className="group block overflow-hidden" style={{ borderRadius: 12 }}>
