@@ -95,23 +95,23 @@ export default function HomePage() {
         <Arrow dir="right" onClick={hero.next} variant="dark" />
       </section>
 
-      {/* === EASIEST WAY TO ORDER === */}
-      <section className="text-center py-12 px-4" style={{ background: '#fff' }}>
-        <h2 style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(26px,3vw,40px)', fontWeight: 700 }}
-          className="text-gray-900 mb-4">
-          Easiest way to place your order
-        </h2>
-        <a href="https://www.megachicken.com.ng/locations/" target="_blank" rel="noopener noreferrer"
-          className="inline-block px-6 py-2 text-sm font-bold text-white rounded"
-          style={{ background: '#cf2e2e' }}>
-          Chat With Us
-        </a>
-      </section>
-
-      {/* === BANNER === */}
-      <section className="px-4 pb-8" style={{ background: '#fff' }}>
-        <div className="max-w-5xl mx-auto">
-          <img src={MC_BANNER} alt="Mega Chicken" className="w-full h-auto block" style={{ borderRadius: 8 }} />
+      {/* === EASIEST WAY TO ORDER + BANNER (two-column on yellow) === */}
+      <section className="py-14 md:py-20 px-6 md:px-12" style={{ background: '#FFC107' }}>
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12">
+          <div className="md:w-[40%] shrink-0">
+            <h2 className="mb-5"
+              style={{ fontFamily: "'Playfair Display',serif", fontSize: 'clamp(28px,3.5vw,44px)', fontWeight: 700, color: '#8b1a1a', lineHeight: 1.15 }}>
+              Easiest way to place your order
+            </h2>
+            <a href="https://www.megachicken.com.ng/locations/" target="_blank" rel="noopener noreferrer"
+              className="inline-block px-6 py-3 text-sm font-bold text-white uppercase tracking-wider rounded hover:opacity-90 transition"
+              style={{ background: '#cf2e2e' }}>
+              Chat With Us
+            </a>
+          </div>
+          <div className="md:w-[60%]">
+            <img src={MC_BANNER} alt="Mega Chicken - Order Now" className="w-full h-auto block" style={{ borderRadius: 12 }} />
+          </div>
         </div>
       </section>
 
