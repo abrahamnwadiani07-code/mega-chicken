@@ -3,7 +3,7 @@ export const MENU_CATEGORIES = [
   { id: "fast-food", name: "Fast Food", icon: "Zap", color: "#f59e0b" },
   { id: "chinese", name: "Chinese", icon: "Soup", color: "#ef4444" },
   { id: "bakery", name: "Bakery", icon: "CakeSlice", color: "#a855f7" },
-  { id: "pizzeria", name: "Pizzeria", icon: "Pizza", color: "#0ea5e9" },
+  { id: "pizzeria", name: "Pizzarie", icon: "Pizza", color: "#0ea5e9" },
   { id: "breakfast", name: "Breakfast", icon: "Coffee", color: "#84cc16" },
 ];
 
