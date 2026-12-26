@@ -7,21 +7,21 @@ const MC_LOGO = 'https://www.megachicken.com.ng/wp-content/uploads/2023/03/mega-
 const MC_BANNER = 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/banner-for-Mega-chicken7.jpg';
 
 const HERO_SLIDES = [
-  { title: 'African', subtitle: 'Bringing home the richness.', cta: 'Taste it', link: '/menu?category=african', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.56.jpeg' },
-  { title: 'Breakfast', subtitle: 'Morning Goodness for a Fresh Start', cta: 'Enjoy breakfast with us!', link: '/menu?category=breakfast', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.49-2.jpeg' },
-  { title: 'Fast Food', subtitle: 'Quick Bites, Big Flavors.', cta: 'Grab yours', link: '/menu?category=fast-food', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.49-1.jpeg' },
-  { title: 'Chinese', subtitle: 'Take your taste buds on a trip around the world.', cta: 'Try it', link: '/menu?category=chinese', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.53.jpeg' },
-  { title: 'Bakery', subtitle: 'Delight in every bite.', cta: 'Get a treat', link: '/menu?category=bakery', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.38.04.jpeg' },
-  { title: 'Pizzeria', subtitle: 'Just how you want it.', cta: 'Grab a slice', link: '/menu?category=pizzeria', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.38.01-2.jpeg' },
+  { title: 'African', subtitle: 'Bringing home the richness.', cta: 'Taste it', link: '/menu?category=african', image: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=1920&q=80' },
+  { title: 'Breakfast', subtitle: 'Morning Goodness for a Fresh Start', cta: 'Enjoy breakfast with us!', link: '/menu?category=breakfast', image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=1920&q=80' },
+  { title: 'Fast Food', subtitle: 'Quick Bites, Big Flavors.', cta: 'Grab yours', link: '/menu?category=fast-food', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1920&q=80' },
+  { title: 'Chinese', subtitle: 'Take your taste buds on a trip around the world.', cta: 'Try it', link: '/menu?category=chinese', image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=1920&q=80' },
+  { title: 'Bakery', subtitle: 'Delight in every bite.', cta: 'Get a treat', link: '/menu?category=bakery', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1920&q=80' },
+  { title: 'Pizzeria', subtitle: 'Just how you want it.', cta: 'Grab a slice', link: '/menu?category=pizzeria', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1920&q=80' },
 ];
 
 const CATEGORY_CARDS = [
-  { name: 'African', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.49-2.jpeg', link: '/menu?category=african' },
-  { name: 'Bakery', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.38.04.jpeg', link: '/menu?category=bakery' },
-  { name: 'Breakfast', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.56.jpeg', link: '/menu?category=breakfast' },
-  { name: 'Chinese', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.53.jpeg', link: '/menu?category=chinese' },
-  { name: 'Fast Food', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.37.50.jpeg', link: '/menu?category=fast-food' },
-  { name: 'Pizzarie', image: 'https://www.megachicken.com.ng/wp-content/uploads/2024/06/WhatsApp-Image-2024-06-19-at-12.38.01-2.jpeg', link: '/menu?category=pizzeria' },
+  { name: 'African', image: 'https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=600&q=80', link: '/menu?category=african' },
+  { name: 'Bakery', image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80', link: '/menu?category=bakery' },
+  { name: 'Breakfast', image: 'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=600&q=80', link: '/menu?category=breakfast' },
+  { name: 'Chinese', image: 'https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80', link: '/menu?category=chinese' },
+  { name: 'Fast Food', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80', link: '/menu?category=fast-food' },
+  { name: 'Pizzarie', image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80', link: '/menu?category=pizzeria' },
 ];
 
 const ARCADE_IMAGES = [
