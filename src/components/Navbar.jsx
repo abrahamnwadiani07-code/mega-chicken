@@ -55,21 +55,18 @@ export default function Navbar() {
               />
             </Link>
 
-            {/* Desktop Nav */}
-            <div className="hidden md:flex items-center gap-6">
-              <Link to="/menu" className={`text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
+            {/* Nav + Right Side grouped together */}
+            <div className="flex items-center gap-6 md:gap-8">
+              <Link to="/menu" className={`hidden md:block text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
                 Our Menu
               </Link>
-              <Link to="/about" className={`text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
+              <Link to="/about" className={`hidden md:block text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
                 About us
               </Link>
-              <Link to="/contact" className={`text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
+              <Link to="/contact" className={`hidden md:block text-sm font-semibold ${linkColor} hover:text-[#FFC107] transition-colors`}>
                 Careers
               </Link>
-            </div>
 
-            {/* Right Side */}
-            <div className="flex items-center gap-3">
               {/* ORDER NOW dropdown */}
               <div className="relative" ref={dropdownRef}>
                 <button
