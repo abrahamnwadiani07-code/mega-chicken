@@ -82,22 +82,19 @@ export default function HomePage() {
           <div key={i} className="absolute inset-0 transition-opacity duration-500"
             style={{ opacity: hero.index === i ? 1 : 0, zIndex: hero.index === i ? 1 : 0 }}>
             <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${slide.image})` }} />
-            <div className="absolute inset-0 bg-black/40" />
-            <div className="absolute inset-0 flex items-center justify-center z-10"
-              style={{ padding: '50px' }}>
-              <div className="text-center w-full max-w-3xl">
-                <h2 className="text-[40px] md:text-[60px] lg:text-[80px] font-bold text-white leading-none mb-6"
-                  style={{ fontFamily: "'Playfair Display', serif" }}>
-                  {slide.title}
-                </h2>
-                <p className="text-white/90 text-[15px] md:text-[17px] leading-relaxed mb-8">
-                  {slide.subtitle}
-                </p>
-                <Link to={slide.link}
-                  className="inline-block px-8 py-3 text-white text-sm font-medium tracking-wide border-2 border-white hover:bg-white hover:text-gray-900 transition-all">
-                  {slide.cta}
-                </Link>
-              </div>
+            <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.05) 65%)' }} />
+            <div className="absolute bottom-16 md:bottom-24 left-6 md:left-14 z-10 max-w-lg">
+              <h2 className="text-[50px] md:text-[70px] lg:text-[90px] font-bold text-white leading-none mb-4"
+                style={{ fontFamily: "'Playfair Display', serif" }}>
+                {slide.title}
+              </h2>
+              <p className="text-white/80 text-[15px] md:text-[17px] leading-relaxed mb-6">
+                {slide.subtitle}
+              </p>
+              <Link to={slide.link}
+                className="inline-block px-8 py-3 text-white text-sm font-medium tracking-wide border-2 border-white hover:bg-white hover:text-gray-900 transition-all">
+                {slide.cta}
+              </Link>
             </div>
           </div>
         ))}
